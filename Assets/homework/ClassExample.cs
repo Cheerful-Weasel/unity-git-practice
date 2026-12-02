@@ -1,18 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ClassExample : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
 
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
 
 class Human
@@ -21,7 +11,7 @@ class Human
     public int age;
     public float height;
     protected string address;
-
+    
     public string Name
     {
         get { return name; }
@@ -67,7 +57,7 @@ class Human
 
     public virtual void Walk()
     {
-        Debug.Log("Walk");
+        Debug.Log("walk");
     }
 
     public void Sleep()
@@ -75,3 +65,4 @@ class Human
         Debug.Log("sleep");
     }
 }
+

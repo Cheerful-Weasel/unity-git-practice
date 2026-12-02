@@ -1,16 +1,51 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    float health = 50.0f;
+    public float speed;
+    public float Health
     {
-        
+        get { return health; }
     }
 
-    // Update is called once per frame
-    void Update()
+    void TakeDamage(int value)
     {
-        
+        health -= value;
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    public void TakeDamage(float ratio)
+    {
+        health -= (int)(health * ratio);
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        EventManager.RunEnemyDieEvent();
+        Destroy(this.gameObject);
+    }
+
+    public void OnCollisionEnter2D(Collision2D coll)
+    {
+        if (health > 0 && coll.gameObject.CompareTag("Bullet"))
+        {
+            TakeDamage(10);
+            Destroy(coll.gameObject);
+        }
+    }
+
+    public virtual void Move()
+    {
+
     }
 }
